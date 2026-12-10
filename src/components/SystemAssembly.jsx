@@ -54,7 +54,7 @@ export default function SystemAssembly() {
   }, []);
   const progress = manual ?? (reduced ? 1 : scroll);
   const active = Math.min(3, Math.max(0, Math.ceil(progress * 4) - 1));
-  return <section className="assembly" ref={scene} aria-labelledby="assembly-heading">
+  return <section id="testbed" className="assembly" ref={scene} aria-labelledby="assembly-heading">
     <div className="assembly-copy"><small>FIELD STUDY 01 / ZSCALER</small>
       <h2 id="assembly-heading">Inside the<br/><em>testbed.</em></h2>
       <p>A look inside the infrastructure I automated at Zscaler. Scroll to assemble the stack, or pick a step.</p>
