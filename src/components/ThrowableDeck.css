@@ -463,3 +463,11 @@
   .releases-section { padding: 58px 20px; }
   .card-deck { aspect-ratio: .9 / 1; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-card-top .card-artwork-img {
+    translate: var(--artwork-offset, 0%) 0;
+    scale: 1.045;
+    transition: translate 100ms ease-out;
+  }
+}

@@ -202,6 +202,9 @@ const ThrowableDeck = () => {
                         src={project.image} 
                         alt={project.title} 
                         className="card-artwork-img"
+                        style={isTop && dragState.isDragging ? {
+                          '--artwork-offset': Math.max(-2, Math.min(2, dragState.dx / 24)) + '%'
+                        } : undefined}
                         loading="lazy"
                         draggable="false"
                       />
