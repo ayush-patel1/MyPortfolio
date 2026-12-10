@@ -274,14 +274,14 @@ const ThrowableDeck = () => {
 
           {/* Hint Line & Progress Indicators */}
           <div className="deck-meta-bar">
-            <div className="deck-progress-dots" role="tablist" aria-label="Deck pagination">
-              {projectsData.map((_, i) => (
-                <button
-                  key={i}
-                  className={`progress-dot ${i === topIndex ? 'progress-dot-active' : ''}`}
-                  onClick={() => setTopIndex(i)}
-                  aria-label={`Go to project ${i + 1}`}
-                />
+            <div className="project-frames" role="group" aria-label="Choose a featured project">
+              {projectsData.map((project, i) => (
+                <button type="button" key={project.id} disabled={Boolean(throwing)}
+                  aria-pressed={i === topIndex} aria-label={`Preview ${project.title}`}
+                  title={project.title} onClick={() => setTopIndex(i)}>
+                  <img src={project.image} alt="" loading="lazy" />
+                  <span>{project.number}</span>
+                </button>
               ))}
             </div>
           </div>
