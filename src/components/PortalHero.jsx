@@ -40,7 +40,7 @@ const PortalHero = () => {
             </h1>
 
             <p className="portal-headline">{personalInfo.heroHeadline}</p>
-            <p className="portal-supporting">{personalInfo.heroSupporting}</p>
+            <p className="portal-supporting">{personalInfo.heroSupporting}{' '}<a className="intro-resume" href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer">View résumé ↗</a></p>
 
             <div className="hero-ctas">
               <button
