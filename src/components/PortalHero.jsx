@@ -3,6 +3,20 @@ import { personalInfo } from '../data/portfolioData';
 import './PortalHero.css';
 
 const PortalHero = () => {
+  const tiltPortrait = (event) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+    const layer = event.currentTarget;
+    const box = layer.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    layer.style.setProperty('--portrait-yaw', ((event.clientX - box.left) / box.width * 8 - 4) + 'deg');
+    layer.style.setProperty('--portrait-pitch', (4 - (event.clientY - box.top) / box.height * 8) + 'deg');
+  };
+
+  const resetPortrait = (event) => {
+    event.currentTarget.style.removeProperty('--portrait-yaw');
+    event.currentTarget.style.removeProperty('--portrait-pitch');
+  };
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -45,7 +59,7 @@ const PortalHero = () => {
 
           </div>
 
-          <div className="portal-image-layer portal-static-image">
+          <div className="portal-image-layer portal-static-image" onPointerMove={tiltPortrait} onPointerLeave={resetPortrait} onPointerCancel={resetPortrait}>
             <figure className="portal-photo-frame">
               <img
                 src="/images/ayush-hero.jpg"
