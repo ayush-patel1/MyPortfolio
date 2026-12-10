@@ -3,7 +3,6 @@ import { Routes, Route } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import CommandPalette from './components/CommandPalette';
 import PortalHero from './components/PortalHero';
-import SystemAssembly from './components/SystemAssembly';
 import AboutMindset from './components/AboutMindset';
 import ThrowableDeck from './components/ThrowableDeck';
 import ExperienceTimeline from './components/ExperienceTimeline';
@@ -19,7 +18,6 @@ function MainLandingPage() {
     <main className="main-stage">
       {/* 1. Hero: Cinematic Portal Reveal */}
       <PortalHero />
-      <SystemAssembly />
 
       {/* 2. About: The Engineering Mindset */}
       <AboutMindset />
