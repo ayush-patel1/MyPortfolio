@@ -1,80 +1,34 @@
-# Portfolio Website
+# Ayush Patel — Engineering portfolio
 
-A modern and responsive portfolio website built with **React.js** and styled using modern CSS practices. This project is designed to showcase your personal or professional portfolio effectively.
+An original, mobile-first portfolio with seven static pages. Plain HTML, CSS and ES modules, generated at build time using Node’s standard library. No framework, runtime dependencies, tracking, remote fonts or API keys.
 
-## Features
-
-- **React.js**: A popular library for building fast and interactive user interfaces.
-- **Responsive Design**: Optimized for viewing on all devices, including desktops, tablets, and mobile phones.
-- **Customizable**: Easily update the content and styles to match your personal or professional brand.
-
-## Installation
-
-To get started, clone the repository and install dependencies.
-
-```bash
-# Clone the repository
-git clone https://github.com/your-username/MyPortfolio.git
-
-# Navigate to the project directory
-cd react-portfolio
-
-# Install dependencies
-npm install
+## Run locally
+Use Node.js 20 or newer. From the repository root run:
+```sh
+npm run dev
 ```
+Open http://127.0.0.1:4173. Re-run after editing to rebuild. To choose a different port set the PORT environment variable.
 
-## Development
-
-Run the development server:
-
-```bash
-npm start
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the app in action.
-
-## Build for Production
-
-Build the application for production:
-
-```bash
+## Build and deploy
+```sh
 npm run build
+npm run preview
 ```
+Deploy the contents of dist/ to a static host at the domain root. Vercel configuration is included. On Netlify, choose the build command npm run build and publish directory dist. Serve directory index files normally; no SPA fallback is required. Only the assets used by the new site are copied to dist.
 
-Deploy the production build to your hosting provider.
+## Edit
+| Path | Purpose |
+| --- | --- |
+| studio/build.mjs | Complete HTML templates, routes and build step |
+| studio/design.css | Mobile-first design tokens, layout and reduced-motion rules |
+| studio/motion.js | Pointer interaction and signal experiment |
+| studio/serve.mjs | Local static preview |
+| src/data/portfolioData.js | Project facts, links, experience and achievements |
+| public/images/ | Ayush’s portrait and existing project artwork |
+| docs/design.md | Reference analysis, design decisions and site map |
+| docs/wireframes.svg | Low-fidelity desktop and mobile wireframes |
 
-## Technology Stack
+The former React source is retained for history and is excluded from the build. The deployed entry point is dist/index.html. Use npm run dev rather than an old Vite workflow.
 
-- **Frontend**: React.js
-- **Styling**: Modern CSS frameworks or custom CSS
-- **Hosting**: Deployable on platforms like Vercel, Netlify, or GitHub Pages
-
-## File Structure
-
-```
-project-root/
-├── src/                # Source files
-│   ├── components/     # Reusable UI components
-│   ├── pages/          # Pages of the website
-│   ├── App.js          # Main app component
-│   ├── index.js        # Entry point
-├── public/             # Static files
-├── .env                # Environment variables
-├── package.json        # Project metadata and scripts
-└── README.md           # Project documentation
-```
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contributing
-
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
-## Acknowledgments
-
-- **React.js** for the amazing UI library.
-- **CSS Frameworks** for the design utilities.
-- **Community** for inspiration and support.
-
+## Accessibility checks
+Tab from the skip link through navigation, project links, experience disclosures and footer. In the playground, use the arrow keys on the slider and Space on the play/pause button. Check reduced-motion settings, page reflow at 320 CSS pixels and browsing with JavaScript disabled. Automated checks supplement manual testing and do not certify WCAG conformance.
