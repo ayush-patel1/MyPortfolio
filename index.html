@@ -609,7 +609,7 @@ addEventListener('resize',update);
 $('.portrait').onclick=()=>$('.portrait').classList.toggle('turn');
 $('#wave').onclick=()=>{if(!reduced.matches)$('#wave').animate([0,24,-14,22,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:650});$('.portrait').click()};
 $('.mobile-index').onclick=openMenu;
-$('.mail').onclick=()=>location.hash='contact';
+
 $('#mode').onclick=()=>theme.click();
 all('.toy').forEach(btn=>btn.onclick=()=>{
  if(!reduced.matches)btn.animate([{scale:'1'},{scale:'.91'},{scale:'1.06'},{scale:'1'}],{duration:300});
@@ -893,4 +893,79 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-</body></html>
+<style>
+#inbox{position:fixed;inset:auto max(14px,2vw) max(16px,env(safe-area-inset-bottom)) auto;margin:0;width:min(382px,100vw - 28px);max-height:calc(100dvh - 36px);border-radius:26px;border:1px solid var(--rim);background:radial-gradient(ellipse at 95% 0,#3e8fff40,transparent 54%),color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(30px);box-shadow:inset 0 1px 2px var(--shine),0 24px 80px #020c285e;transform-origin:bottom right;font:500 14px/1.55 var(--ui);color:var(--type)}
+#inbox::backdrop{background:#02091c52}
+#inbox[open]{animation:unfold .32s cubic-bezier(.2,.9,.32,1.1)}
+@keyframes unfold{from{opacity:0;transform:perspective(740px) translateY(14px) rotateX(13deg) scale(.7)}}
+#inbox header{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line)}
+#inbox img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:linear-gradient(150deg,#aad9ff,#3a6ad8);box-shadow:inset 0 2px 3px #fff8,0 4px 14px var(--lift)}
+#inbox h2{font:700 17px/1.4 var(--ui);letter-spacing:-.03em;margin:0}
+#inbox small{color:var(--soft);font-size:12px}
+#inbox button,#inbox a{display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:7px 13px;border-radius:25px;border:1px solid var(--rim);box-shadow:0 3px 9px var(--lift),inset 0 1px 2px var(--shine);background:var(--wash);font:600 13px/1.4 var(--ui);color:var(--type);cursor:pointer;text-decoration:none}
+#inbox :is(button,a):hover{border-color:#699dff;filter:brightness(1.08)}
+#inbox .exit{margin-left:auto;width:38px;font:22px Arial}
+#inbox .inside{padding:19px}
+#inbox .reply{padding:13px 15px;background:var(--wash);border-radius:4px 20px 20px 20px;margin:0 12px 14px 0;line-height:1.6}
+#inbox .options{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#inbox .blue,#inbox [aria-pressed=true]{background:linear-gradient(145deg,#326ee2,#1548b6);color:white;border-color:#72acff}
+#inbox .direct{display:flex;gap:8px;align-items:center;padding:15px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+#inbox .direct a:first-child{margin-right:auto}
+#inbox textarea{display:block;resize:vertical;width:100%;min-height:110px;padding:12px;margin:8px 0;background:var(--paper);color:var(--type);border:1px solid var(--line);border-radius:15px;font:400 16px/1.5 var(--ui)}
+#inbox .draft{margin-top:15px}
+#inbox .draft a{margin-top:10px;width:100%}
+#inbox .draft svg{width:19px;margin-left:9px}
+#inbox .draft a:hover svg{transform:translate(3px,-2px)}
+#inbox .reply a{margin-top:9px;display:flex}
+#inbox output{display:block;font-size:12px;overflow-wrap:anywhere;width:100%}
+#inbox output:empty{display:none}
+@media(prefers-reduced-motion:reduce){#inbox[open]{animation:none}}
+</style>
+<dialog id="inbox" aria-labelledby="inbox-title">
+<header><img alt=""><div><h2 id="inbox-title">Ayush Patel</h2><small>Portfolio guide · Quick answers</small></div><button class="exit" aria-label="Close portfolio guide" autofocus>×</button></header>
+<div class="inside">
+<div class="reply" aria-live="polite">Hey 👋 Curious about my work? Pick a topic or write me a message.</div>
+<div class="options"><button>Projects</button><button>Experience</button><button>Skills</button><button class="blue" aria-controls="letter">Write to Ayush</button></div>
+<div id="letter" class="draft" hidden><label for="note">To · ayush005rkt@gmail.com</label><textarea id="note" maxlength="1200" placeholder="Hi Ayush, I’d love to talk about…" aria-label="Your message"></textarea><small>Review and send from your email app.</small><a class="blue" href="mailto:ayush005rkt@gmail.com">Open email draft <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 22 2l-7 20-4-9-9-4Zm9 4L22 2"/></svg></a></div>
+</div>
+<div class="direct"><a href="https://www.linkedin.com/in/ayush-patel05/" target="_blank" rel="noopener">LinkedIn ↗</a><button>Copy email</button><output aria-live="polite"></output></div>
+</dialog>
+<script>
+(()=>{
+ const panel=document.querySelector('#inbox'),trigger=document.querySelector('.mail'),pick=q=>panel.querySelector(q);
+ const note=pick('textarea'),reply=pick('.reply'),letter=pick('.draft'),email=document.querySelector('footer .email').textContent.trim();
+ const topics=[
+ ['I built NeuroRepurpose AI for literature reviews, SecureGluco for medical device monitoring, a safety and maintenance portal, and Support2Fix.','Explore four projects','work'],
+ ['I interned at Zscaler and Hindalco. At Zscaler, I worked on automating regression test environments.','See my timeline','experience'],
+ ['I work across backend systems, frontend development and AI agents. My tools include FastAPI, React, PostgreSQL and LangGraph.','Browse my stack','stack'],
+ ['What do you have in mind? Tell me a little about the project or opportunity.']
+ ];
+ pick('img').src=document.querySelector('.portrait img:last-child').src;
+ trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','inbox');
+ trigger.onclick=()=>{panel.showModal();panel.scrollTop=0};
+ pick('.exit').onclick=()=>panel.close();
+ panel.addEventListener('click',e=>{
+ const r=panel.getBoundingClientRect();
+ if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()
+ });
+ const buttons=[...panel.querySelectorAll('.options button')];
+ buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ const [text,label,target]=topics[i];
+ letter.hidden=!!target;reply.textContent=text;
+ if(target){
+ const link=document.createElement('a');link.href='#'+target;link.textContent=label+' →';
+ link.onclick=()=>panel.close();reply.append(link)
+ }else note.focus();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)reply.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:210})
+ });
+ const draft=pick('.draft a');
+ function refresh(){draft.href='mailto:'+email+'?subject=Hello%20from%20your%20portfolio&body='+encodeURIComponent(note.value||'Hi Ayush,\n\n')}
+ note.oninput=refresh;refresh();
+ pick('.direct button').onclick=async()=>{
+ const status=pick('output');
+ try{await navigator.clipboard.writeText(email);status.textContent='Email copied ✓'}
+ catch{status.textContent=email;const range=document.createRange();range.selectNodeContents(status);const selection=getSelection();selection.removeAllRanges();selection.addRange(range)}
+ };
+})();
+</script></body></html>
